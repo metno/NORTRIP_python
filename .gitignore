@@ -22,3 +22,5 @@ output_data/
 ospm/input/
 ospm/output/
 ~*.xlsx
+output_data/example_output_day.xlsx
+.vscode/launch.json

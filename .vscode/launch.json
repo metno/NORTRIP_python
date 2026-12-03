@@ -56,9 +56,9 @@
             "module": "NORTRIP_Control",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
-            "python": "${workspaceFolder}/.venv/bin/python",
+            "python": "${workspaceFolder}/.venv/Scripts/python",
             "args": [
-                "C:/WORK/NORTRIP_python/model_paths/model_paths_and_files.xlsx",
+                "model_paths/model_paths_and_files.xlsx",
                 "--plot",
                 "none",
             ],

@@ -54,6 +54,7 @@ def road_dust_emission_model(
     M_road_bin_0_data = np.zeros((constants.num_source_all, constants.num_size))
     prev_time = max(time_config.min_time, ti - 1)
     M_road_bin_0_data[:, :] = model_variables.M_road_bin_data[:, :, prev_time, tr, ro]
+    M_road_bin_balance_data_tau = np.zeros((constants.num_source_all, constants.num_size))
 
     # Initialize arrays
     P_wear = np.zeros(constants.num_size)
@@ -657,13 +658,21 @@ def road_dust_emission_model(
                     * dissolved_ratio_temp
                 )
 
-                model_variables.M_road_bin_balance_data[
-                    s, :, constants.S_dustdrainage_index, ti, tr, ro
+                M_road_bin_balance_data_tau[
+                    s, :
                 ] = R_drainage[s, :] * M_road_bin_0_data[s, :]
+                
+                #model_variables.M_road_bin_balance_data[
+                #    s, :, constants.S_dustdrainage_index, ti, tr, ro
+                #] = R_drainage[s, :] * M_road_bin_0_data[s, :]
         else:
-            model_variables.M_road_bin_balance_data[
-                :, :, constants.S_dustdrainage_index, ti, tr, ro
+            M_road_bin_balance_data_tau[
+                s, :
             ] = 0.0
+
+            #model_variables.M_road_bin_balance_data[
+            #:, :, constants.S_dustdrainage_index, ti, tr, ro
+            #] = 0.0
 
     # --------------------------------------------------------------------------
     # Cleaning road sink rate (R_cleaning)
@@ -839,6 +848,13 @@ def road_dust_emission_model(
             ] += model_variables.M_road_bin_balance_data[
                 s, :, constants.S_dustdrainage_index, ti, tr, ro
             ]
+
+    #Add the timescale drainage to the diagnostic
+    model_variables.M_road_bin_balance_data[
+         :, :, constants.S_dustdrainage_index, ti, tr, ro
+    ] += M_road_bin_balance_data_tau[
+         :, :
+    ]
 
     # --------------------------------------------------------------------------
     # Remove any negative values in mass (round off errors)
