@@ -1,8 +1,8 @@
 # NORTRIP Python
 
-Single road Python version of NORTRIP
+Single road Python version of NORTRIP.
 
-Containing scripts, example data and documentation for running NORTRIP in Python
+Containing scripts, example data and documentation for running NORTRIP in Python.
 
 ## Setup
 
